@@ -1,5 +1,9 @@
 # meta-sulka-kernel
 
+**The Scarthgap branch of Sulka is deprecated and receives no further updates.**
+Move to the `wrynose` branch, which follows the current Yocto LTS release.
+See [Supported Yocto Versions](https://altidsec.com/sulka/documentation/about.html#supported-yocto-versions).
+
 This meta-layer provides the kernel hardening metadata used by the default Sulka build, along with the matching runtime `sysctl` settings.
 
 Sulka is a Yocto Linux distribution that focuses on security hardening.
