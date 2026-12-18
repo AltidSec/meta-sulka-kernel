@@ -42,6 +42,8 @@ New keys at the same path then build the kernel and its modules again, instead o
 
 The layer is not limited to build-time kernel configuration.
 `recipes-extended/procps/` appends `sulka-sysctl.conf` to `/etc/sysctl.conf`, covering BPF hardening, `ptrace` scope, kernel pointer restriction, `perf_event` access, oops and warning limits, and protected symlinks and hardlinks.
+`/etc/sysctl.conf` belongs to the `procps-sysctl` package, so the settings reach the image only when that package is installed.
+The Sulka distro installs it, but with another distro add `procps-sysctl`, or `procps`, which depends on it, to your image.
 
 That bbappend wildcards the patch release of the `procps` version it targets, so it should apply to `wrynose` recipes regardless of the exact used Yocto version.
 A version that does not line up fails the build as a dangling bbappend rather than quietly dropping the settings.
