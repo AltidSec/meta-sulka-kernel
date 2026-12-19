@@ -24,6 +24,7 @@ The kernel configuration lives under `kernel-metadata/sulka-kmeta/features/` as 
 | `sulka-security/sulka-cut-graphics` | Drops the graphics stack from the kernel |
 | `sulka-security/sulka-cut-kernel-modules` | Builds a monolithic kernel with no loadable module support |
 | `sulka-security/sulka-kernel-develop` | Relaxes hardening that gets in the way of development and debugging |
+| `sulka-security/sulka-debugging` | Lets active ptracers override memory permissions through `/proc/pid/mem`, so debuggers can insert breakpoints, and enables core dumps with a soft size limit of 256 MiB |
 | `sulka-read-only-rootfs/sulka-erofs` | Adds the erofs support needed for a read-only root file system |
 
 Several features carry architecture-specific fragments (`-x86_64`, `-arm64`) that are applied alongside the generic ones.
@@ -32,7 +33,7 @@ Several features carry architecture-specific fragments (`-x86_64`, `-arm64`) tha
 
 `classes-recipe/sulka-kernel-hardening.bbclass` wires the metadata into the kernel recipe.
 It adds `kernel-metadata` to `SRC_URI` as a `kmeta` source and selects the feature sets above through `KERNEL_FEATURES`.
-Which features are selected depends on overrides that the Sulka distro sets from its configuration, so hardening, graphics removal, module removal, module signing, read-only rootfs, dm-verity and development mode each pull in their own set.
+Which features are selected depends on overrides that the Sulka distro sets from its configuration, so hardening, graphics removal, module removal, module signing, read-only rootfs, dm-verity, debuggers and development mode each pull in their own set.
 The class also adds the contents of the module signing certificate and the IMA root CA to the kernel task hashes.
 New keys at the same path then build the kernel and its modules again, instead of reusing modules signed with the old key from the shared state cache.
 

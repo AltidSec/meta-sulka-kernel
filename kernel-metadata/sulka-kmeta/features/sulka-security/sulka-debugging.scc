@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+define KFEATURE_DESCRIPTION "Relax the userspace hardening that prevents debugging. This should not be used in production images"
+define KFEATURE_COMPATIBILITY all
+
+kconf non-hardware sulka-debugging.cfg
+
+# Start every process with a soft core size limit of 256 MiB instead of zero,
+# so that a crashed program leaves a core dump without raising the limit first
+patch 0001-resource-Raise-the-initial-soft-core-size-limit.patch

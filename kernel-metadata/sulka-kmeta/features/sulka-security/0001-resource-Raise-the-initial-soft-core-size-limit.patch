@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ejaaskel <esa.jaaskela@suomi24.fi>
+Date: Sun, 20 Dec 2026 12:00:00 +0200
+Subject: [PATCH] resource: Raise the initial soft core size limit
+
+Every process starts with a soft core size limit of zero, so a crash
+leaves no core dump unless the limit is raised first. A service or a
+login session cannot be relied on to raise it, and SELinux resets the
+soft limits to these initial values when a process changes domain
+without the rlimitinh permission, as the user sessions started by sshd
+and login do.
+
+Start every process with a soft limit of 256 MiB instead, so a crashed
+program can be examined without setting anything up. The dumps are
+meant to go to /tmp, which is often kept in memory, and the limit keeps
+a crashing program from filling it. The hard limit stays unlimited, so
+a larger dump is still possible.
+
+This is for development images only.
+
+Upstream-Status: Inappropriate [Sulka development images only]
+---
+--- a/include/asm-generic/resource.h
++++ b/include/asm-generic/resource.h
+@@ -14,7 +14,7 @@
+ 	[RLIMIT_FSIZE]		= {  RLIM_INFINITY,  RLIM_INFINITY },	\
+ 	[RLIMIT_DATA]		= {  RLIM_INFINITY,  RLIM_INFINITY },	\
+ 	[RLIMIT_STACK]		= {       _STK_LIM,  RLIM_INFINITY },	\
+-	[RLIMIT_CORE]		= {              0,  RLIM_INFINITY },	\
++	[RLIMIT_CORE]		= {      256 << 20,  RLIM_INFINITY },	\
+ 	[RLIMIT_RSS]		= {  RLIM_INFINITY,  RLIM_INFINITY },	\
+ 	[RLIMIT_NPROC]		= {              0,              0 },	\
+ 	[RLIMIT_NOFILE]		= {   INR_OPEN_CUR,   INR_OPEN_MAX },	\

@@ -19,6 +19,15 @@ KERNEL_FEATURES:append:sulka-harden-kernel = " \
 # layout randomization of sulka-self-protection when the initramfs is bundled.
 KERNEL_FEATURES:append:sulka-harden-kernel = "${@' features/sulka-security/sulka-no-randstruct.scc' if d.getVar('INITRAMFS_IMAGE_BUNDLE') == '1' else ''}"
 
+# Debuggers insert their breakpoints through /proc/pid/mem, which
+# hardened Sulka kernel forbids from overriding the memory mapping
+# permissions, and hardening also disables core dumps. Allow the override for
+# active ptracers and enable core dumps. This must come after the hardening
+# features so that it replaces their choices.
+KERNEL_FEATURES:append:sulka-enable-debugging = " \
+    features/sulka-security/sulka-debugging.scc \
+"
+
 # The module signing key and the trusted keys are built into the kernel, and
 # the modules are signed with the key, but the task hashes only contain the
 # paths of the keys. New keys at the same path would then mix modules signed
