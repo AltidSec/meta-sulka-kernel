@@ -4,6 +4,12 @@ SRC_URI:append:sulka-hardening = " file://sulka-sysctl.conf"
 
 do_install:append:sulka-hardening () {
         cat ${UNPACKDIR}/sulka-sysctl.conf >> ${D}${sysconfdir}/sysctl.conf
+
+        # The hardened kernel has no kernel.core_pattern, so set it only
+        # if the kernel hardening is disabled.
+        if [ "${SULKA_HARDEN_KERNEL}" != "1" ]; then
+                echo "kernel.core_pattern = |/bin/false" >> ${D}${sysconfdir}/sysctl.conf
+        fi
 }
 
 # ptrace_scope 3 disables ptrace entirely, and it cannot be lowered at runtime
